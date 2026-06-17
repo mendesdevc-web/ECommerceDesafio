@@ -8,12 +8,12 @@ namespace ECommerce.Domain.Agregadores.Produto
 {
     public class EstoqueAggregate
     {
-        protected EstoqueAggregate()
+        public EstoqueAggregate()
         {
         }
-        public int Id { get; private set; }
-        public int Quantidade { get; private set; }
-        public int ProdutoId { get; private set; }
+        public int Id { get; set; }
+        public int Quantidade { get; set; }
+        public int ProdutoId { get; set; }
         public ProdutoAggregate Produto { get; private set; }
     }
 }

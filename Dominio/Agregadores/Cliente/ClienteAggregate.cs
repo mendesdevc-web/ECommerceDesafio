@@ -1,18 +1,24 @@
-﻿namespace ECommerce.Domain.Agregadores.Cliente
+﻿using ECommerce.Domain.Agregadores.Pedido;
+using ECommerce.Domain.Agregadores.Produto;
+
+namespace ECommerce.Domain.Agregadores.Cliente
 {
     public class ClienteAggregate
     {
-        protected ClienteAggregate()
+        protected ClienteAggregate() { }
+        public Guid IdCliente { get; private set; }
+        public string NomeCliente { get; private set; } = string.Empty;
+        public string EmailCliente { get; private set; } = string.Empty;
+        public string CpfCliente { get; private set; } = string.Empty;
+        public string? TelefoneCliente { get; private set; }
+        // Endereço atual do cliente (pode mudar)
+        public EnderecoAggregate? Endereco { get; private set; }
+        public ClienteAggregate(string nome, string email, string cpf)
         {
+            NomeCliente = nome;
+            EmailCliente = email;
+            CpfCliente = cpf;
         }
-
-        public Guid ClienteId { get; private set; }
-        public string ClienteName { get; private set; }
-        public string ClienteEmail { get; private set; }
-        public string ClienteTelefone { get; private set; }
-        public string CpfCliente { get; private set; }
-
-        public EnderecoAggregate Endereco { get; private set; } 
-
+        public ICollection<PedidosAggregate> PedidosCliente { get; set; } = new List<PedidosAggregate>();
     }
 }

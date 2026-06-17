@@ -2,21 +2,15 @@
 {
     public class ProdutoAggregate
     {
-        protected ProdutoAggregate()
+        public ProdutoAggregate()
         {
         }
-        public int Id { get; private set; }
-
-        public string Nome { get; private set; }
-
-        public string Descricao { get; private set; }
-
-        public decimal Preco { get; private set; }
-
-        public int SubCategoriaId { get; private set; }
-
-        public SubCategoriaAggregate SubCategoria { get; private set; }
-
-        public EstoqueAggregate Estoque { get; private set; }
+        public int ProdutoAggregateId { get;  set; }
+        public string ProdutoAggregateNome { get;  set; }
+        public string ProdutoAggregateDescricao { get;  set; }
+        public decimal ProdutoAggregatePreco { get;  set; }
+        public int ProdutoAggregateSubCategoriaId { get;  set; }
+        public SubCategoriaAggregate ProdutoAggregateSubCategoria { get;  set; }
+        public EstoqueAggregate ProdutoAggregateEstoque { get;  set; }
     }
 }
