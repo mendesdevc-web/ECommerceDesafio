@@ -1,5 +1,7 @@
-﻿using ECommerce.Domain.Agregadores.Produto;
+﻿using ECommerce.Data;
+using ECommerce.Domain.Agregadores.Produto;
 using Microsoft.AspNetCore.Mvc;
+using Microsoft.EntityFrameworkCore;
 
 namespace ECommerce.WebApi.Controllers
 {
@@ -7,68 +9,62 @@ namespace ECommerce.WebApi.Controllers
     [Route("api/[controller]")]
     public class ProdutoController : ControllerBase
     {
-        private readonly FonteDados _fonteDados;
-        public ProdutoController(FonteDados fonteDados)
+        private readonly DataContext _ctx;
+        public ProdutoController(DataContext ctx)
         {
-            _fonteDados = fonteDados;
+            _ctx = ctx;
         }
 
         [HttpGet]
-        public IActionResult GetAllProdutos()
+        public async Task<IActionResult> GetAllProdutos()
         {
-            var produtos = _fonteDados.Produtos;
+            var produtos = await _ctx.Produtos.ToListAsync();
             return Ok(produtos);
         }
 
         [HttpGet]
         [Route("{id}")]
-        public IActionResult GetProdudoId(int id)
+        public async Task<IActionResult> GetProdudoId(Guid id)
         {
-            var produtos = _fonteDados.Produtos;
-            var produto = produtos.FirstOrDefault(x => x.ProdutoAggregateId == id);
-
-            if (produto == null)
-                return NotFound("Produto nao encontrado");
+            var produto = await _ctx.Produtos.FirstOrDefaultAsync(x => x.ProdutoAggregateId == id);
 
             return Ok(produto);
         }
 
         [HttpPost]
-        public IActionResult CreateProduto([FromBody] ProdutoAggregate produtoAggregate)
+        public async Task<IActionResult> CreateProduto([FromBody] ProdutoAggregate produto)
         {
-            var produtos = _fonteDados.Produtos;
-            produtos.Add(produtoAggregate);
+            _ctx.Produtos.Add(produto);
+            await _ctx.SaveChangesAsync();
 
-            return CreatedAtAction(nameof(GetProdudoId), new { id = produtoAggregate.ProdutoAggregateId, produtoAggregate });
+            return CreatedAtAction(nameof(GetProdudoId), new { id = produto.ProdutoAggregateId}, produto);
 
         }
 
         [HttpPut]
         [Route("{id}")]
-        public IActionResult UpdateProduto([FromBody] ProdutoAggregate produtoUpdate,int id)
+        public async Task<IActionResult> UpdateProduto([FromBody] ProdutoAggregate produtoUpdate,Guid id)
         {
-            var produtos = _fonteDados.Produtos;
-            var produto = produtos.FirstOrDefault(x => x.ProdutoAggregateId == id);
+            var produto = _ctx.Produtos.FirstOrDefault(x => x.ProdutoAggregateId == id);
+            produto.ProdutoAggregateNome = produtoUpdate.ProdutoAggregateNome;
+            produto.ProdutoAggregateDescricao = produtoUpdate.ProdutoAggregateDescricao;
+            produto.ProdutoAggregatePreco = produtoUpdate.ProdutoAggregatePreco;
 
-            if (produto == null)
-                return NotFound("Produto não encontrato");
+            _ctx.Produtos.Update(produto);
+            await _ctx.SaveChangesAsync();
 
-            produtos.Remove(produto);
-            produtos.Add(produtoUpdate);
             return NoContent();
         }
 
         [HttpDelete]
         [Route("{id}")]
-        public IActionResult DeleteProduto(int id)
+        public async Task<IActionResult> DeleteProduto(Guid id)
         {
-            var produtos = _fonteDados.Produtos;
-            var produto = produtos.FirstOrDefault(x => x.ProdutoAggregateId == id);
+            var produto = _ctx.Produtos.FirstOrDefault(x => x.ProdutoAggregateId == id);
+            _ctx.Produtos.Remove(produto);
+            await _ctx.SaveChangesAsync();
 
-            if (produto == null)
-                return NotFound("Produto não encontrato");
 
-            produtos.Remove(produto);
             return NoContent();
         }
     }

@@ -5,12 +5,13 @@
         public ProdutoAggregate()
         {
         }
-        public int ProdutoAggregateId { get;  set; }
-        public string ProdutoAggregateNome { get;  set; }
-        public string ProdutoAggregateDescricao { get;  set; }
-        public decimal ProdutoAggregatePreco { get;  set; }
-        public int ProdutoAggregateSubCategoriaId { get;  set; }
-        public SubCategoriaAggregate ProdutoAggregateSubCategoria { get;  set; }
-        public EstoqueAggregate ProdutoAggregateEstoque { get;  set; }
+
+        public Guid? ProdutoAggregateId { get; set; }
+        public string ProdutoAggregateNome { get; set; }
+        public string ProdutoAggregateDescricao { get; set; }
+        public decimal ProdutoAggregatePreco { get; set; }
+
+        public ICollection<CategoriaAggregate>? Categorias { get; set; }
+        public ICollection<SubCategoriaAggregate>? SubCategorias { get; set; }
     }
 }

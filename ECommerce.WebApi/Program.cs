@@ -1,4 +1,6 @@
+using ECommerce.Data;
 using ECommerce.WebApi;
+using Microsoft.EntityFrameworkCore;
 
 var builder = WebApplication.CreateBuilder(args);
 
@@ -6,11 +8,12 @@ var builder = WebApplication.CreateBuilder(args);
 
 builder.Services.AddControllers();
 
-builder.Services.AddSingleton<FonteDados>();
-
 // Learn more about configuring Swagger/OpenAPI at https://aka.ms/aspnetcore/swashbuckle
 builder.Services.AddEndpointsApiExplorer();
 builder.Services.AddSwaggerGen();
+
+var cs = builder.Configuration .GetConnectionString("DefaultConnection");
+builder.Services.AddDbContext<DataContext>(options => { options.UseSqlServer(cs);  });
 
 var app = builder.Build();
 
